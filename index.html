@@ -2,36 +2,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AR Laser Battle</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Laser Battle</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="app">
+    <header class="header">
+      <h1>AR LASER BATTLE</h1>
+      <p>REAL WORLD. VIRTUAL BATTLE.</p>
+    </header>
 
-    <div class="game-container">
-        <h1>AR LASER BATTLE</h1>
-        <p class="subtitle">REAL WORLD. VIRTUAL BATTLE.</p>
+    <section id="mainMenu" class="panel">
+      <h2>PLAYER LOBBY</h2>
+      <input id="playerName" type="text" maxlength="18"
+             placeholder="Enter Player Name">
+      <button id="createBtn">CREATE ROOM</button>
+      <div class="separator">OR JOIN FRIEND</div>
+      <input id="roomCode" type="text" maxlength="6"
+             placeholder="Enter Room Code">
+      <button id="joinBtn">JOIN ROOM</button>
+      <p id="message">Welcome to AR Laser Battle</p>
+    </section>
 
-        <div class="menu">
-            <input type="text" id="playerName"
-                placeholder="Enter your player name">
+    <section id="lobby" class="panel hidden">
+      <h2>GAME ROOM</h2>
+      <p>ROOM CODE</p>
+      <h1 id="displayRoomCode">------</h1>
+      <p id="playerInfo">Waiting for players...</p>
+      <button id="startGameBtn">START GAME</button>
+      <button id="backBtn" class="secondary">BACK</button>
+    </section>
 
-            <button onclick="createRoom()">CREATE ROOM</button>
+    <section id="gameScreen" class="hidden">
+      <div class="game-hud">
+        <div><small>HEALTH</small><h2 id="health">100</h2></div>
+        <div><small>SCORE</small><h2 id="score">0</h2></div>
+        <div><small>TIMER</small><h2 id="timer">60</h2></div>
+      </div>
 
-            <input type="text" id="roomCode"
-                placeholder="Enter room code">
+      <div class="camera-container">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="crosshair">+</div>
+        <div class="camera-message" id="cameraMessage">CAMERA OFF</div>
 
-            <button onclick="joinRoom()">JOIN ROOM</button>
+        <div class="virtual-gun" aria-hidden="true">
+          <div class="gun-body">
+            <div class="gun-top"></div>
+            <div class="gun-barrel"></div>
+            <div class="gun-grip"></div>
+            <div class="gun-light"></div>
+          </div>
         </div>
-<div class="camera-section">
-    <video id="camera" autoplay playsinline muted></video>
-    <button onclick="startCamera()">START CAMERA</button>
-    <button onclick="stopCamera()">STOP CAMERA</button>
-</div>
-        <p id="message"></p>
-    </div>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="controls">
+        <button id="cameraBtn">START CAMERA</button>
+        <button id="tagBtn">DIGITAL TAG +10</button>
+        <button id="stopBtn" class="secondary">STOP CAMERA</button>
+      </div>
+      <p id="gameMessage">Waiting for match...</p>
+    </section>
+
+    <section id="winnerScreen" class="panel hidden">
+      <h1>GAME OVER</h1>
+      <h2 id="winnerText">MATCH FINISHED</h2>
+      <p id="finalScore">Your Score: 0</p>
+      <button id="restartBtn">BACK TO MENU</button>
+    </section>
+
+    <footer><p>AR LASER BATTLE | BETA VERSION</p></footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
