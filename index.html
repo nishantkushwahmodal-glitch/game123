@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Laser Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>AR LASER BATTLE</h1>
+        <p class="subtitle">REAL WORLD. VIRTUAL BATTLE.</p>
+
+        <div class="menu">
+            <input type="text" id="playerName"
+                placeholder="Enter your player name">
+
+            <button onclick="createRoom()">CREATE ROOM</button>
+
+            <input type="text" id="roomCode"
+                placeholder="Enter room code">
+
+            <button onclick="joinRoom()">JOIN ROOM</button>
+        </div>
+<div class="camera-section">
+    <video id="camera" autoplay playsinline muted></video>
+    <button onclick="startCamera()">START CAMERA</button>
+    <button onclick="stopCamera()">STOP CAMERA</button>
+</div>
+        <p id="message"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
